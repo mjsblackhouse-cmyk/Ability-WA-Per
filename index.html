@@ -6,52 +6,63 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 30px;
-            background: #f4f6f8;
+            background: #f7faff;
+            margin: 0;
+            padding: 0;
         }
         .canvas-container {
+            max-width: 820px;
+            margin: 40px auto;
             background: #fff;
             border-radius: 10px;
-            padding: 25px 35px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-            max-width: 800px;
-            margin: auto;
+            box-shadow: 0 4px 14px 0 rgba(93,117,154,0.12);
+            padding: 36px 42px;
         }
-        h1, h2 {
-            color: #1866ad;
+        h1 {
+            color: #14426e;
             margin-bottom: 10px;
+            font-size: 2em;
         }
         h2 {
-            border-bottom: 1px solid #c3d5eb;
-            font-size: 1.2em;
+            color: #1e619e;
+            border-bottom: 1px solid #c6daf7;
+            font-size: 1.18em;
+            margin-top: 30px;
+            margin-bottom: 8px;
         }
         .section {
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
-        .objectives-list, .actions-list {
+        .objectives-list, .method-list, .actions-list {
             margin: 0;
-            padding-left: 18px;
+            padding-left: 21px;
+        }
+        .actions-list li {
+            margin-bottom: 10px;
+            font-size: 1.05em;
         }
         .status-btn {
-            background: #e4eaf1;
-            border: 1px solid #b8c2cc;
             border-radius: 5px;
-            color: #1866ad;
-            padding: 4px 17px;
+            border: 1px solid #aabacd;
+            margin-left: 15px;
+            padding: 3px 16px;
+            font-size: 1em;
             cursor: pointer;
-            margin-left: 12px;
-            font-size: 0.98em;
+            background: #f4f8fd;
+            transition: background 0.2s;
+            outline: none;
+            font-family: inherit;
         }
-        .complete { color: #4bb543; font-weight: bold;}
-        .pending { color: #f5a623; font-weight: bold;}
-        .notstarted { color: #ba2525; font-weight: bold;}
+        .status-btn.notstarted { color: #ba2525; background: #fee; border-color: #e58f8f; font-weight: bold;}
+        .status-btn.pending { color: #b98d18; background: #fff5db; border-color: #e5c77e; font-weight: bold;}
+        .status-btn.complete { color: #207537; background: #e1f8e8; border-color: #86d293; font-weight: bold;}
     </style>
     <script>
         function toggleStatus(element) {
-            let statuses = ['Not Started', 'Pending', 'Complete'];
-            let classes = ['notstarted', 'pending', 'complete'];
-            let current = statuses.indexOf(element.innerText);
-            let next = (current + 1) % statuses.length;
+            var statuses = ['Not Started', 'Pending', 'Complete'];
+            var classes = ['notstarted', 'pending', 'complete'];
+            var current = statuses.indexOf(element.innerText);
+            var next = (current + 1) % statuses.length;
             element.innerText = statuses[next];
             element.className = 'status-btn ' + classes[next];
         }
@@ -62,34 +73,43 @@
         <h1>Project Canvas: Ability WA Board Review</h1>
 
         <div class="section">
+            <h2>Project</h2>
+            <p><b>Organisation:</b> Ability WA<br>
+               <b>Stakeholders:</b> Board Chair, Board Members, CEO, Company Secretary, Executive Team, Project Consultant</p>
+        </div>
+
+        <div class="section">
             <h2>Title</h2>
-            <p>Ability WA Board Review – Strategic Governance and Effectiveness</p>
+            <p>Board Effectiveness Review and Strategic Governance Project</p>
         </div>
 
         <div class="section">
             <h2>Goal</h2>
-            <p>To strengthen Ability WA’s Board governance, performance, and strategic alignment in light of recent organisational transition and sector challenges.</p>
+            <p>To enhance Ability WA’s Board governance, performance and strategic clarity—ensuring resilience, effectiveness, and alignment as the organisation transitions beyond recent financial and sector challenges.</p>
         </div>
 
         <div class="section">
             <h2>Objectives</h2>
             <ul class="objectives-list">
-                <li>Deliver a rigorous, evidence-based assessment of Board effectiveness</li>
-                <li>Benchmark practices against sector leaders and “best-in-class” governance</li>
-                <li>Clarify Board and committee roles, structure and reporting for efficiency</li>
-                <li>Support succession planning and strategic board development</li>
-                <li>Foster trust and productive collaboration between Board and executive</li>
+                <li>Deliver an evidence-based assessment of Board effectiveness and governance model</li>
+                <li>Benchmark Board practices against national and international NFP leaders</li>
+                <li>Clarify Board, committee and executive roles to improve efficiency and decision-making</li>
+                <li>Strengthen succession planning and Board renewal processes</li>
+                <li>Promote constructive debate and a high-performance team culture</li>
+                <li>Support robust strategic and financial oversight, while retaining focus on customer and community outcomes</li>
+                <li>Facilitate trust and productive engagement between Board and executive</li>
             </ul>
         </div>
 
         <div class="section">
             <h2>Method</h2>
-            <ul class="objectives-list">
-                <li>Document review and financial/performance analysis</li>
-                <li>Stakeholder surveys and workshops for Board and executives</li>
-                <li>Comparative benchmarking (Anglicare, Perkins Institute, NFP sector)</li>
-                <li>Structured interviews and feedback integration</li>
-                <li>Continuous improvement and adaptive planning based on interim findings</li>
+            <ul class="method-list">
+                <li>Systematic review of Board documents, governance frameworks and past evaluations</li>
+                <li>Stakeholder surveys and facilitated workshops with Board and executive team</li>
+                <li>Comparative benchmarking of governance practices (with Anglicare, Perkins Institute and sector exemplars)</li>
+                <li>In-depth interviews with Chair, CEO, and selected directors/executives</li>
+                <li>Collaborative synthesis of findings and formulation of actionable improvement plan</li>
+                <li>Continuous feedback loops and adaptive project management</li>
             </ul>
         </div>
 
@@ -97,33 +117,36 @@
             <h2>Agreed Actions & Status</h2>
             <ul class="actions-list">
                 <li>
-                    Secure access to all necessary governance documents 
-                    <span class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</span>
+                    Secure document access via Teams/SharePoint
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
                 </li>
                 <li>
-                    Design, communicate and launch Board/executive surveys 
-                    <span class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</span>
+                    Design and distribute targeted surveys to Board and executive
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
                 </li>
                 <li>
-                    Schedule and facilitate strategic workshops 
-                    <span class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</span>
+                    Schedule and facilitate Board and executive workshops
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
                 </li>
                 <li>
-                    Complete comparative benchmarking and stakeholder interviews 
-                    <span class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</span>
+                    Conduct benchmarking and key stakeholder interviews
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
                 </li>
                 <li>
-                    Develop and document Board improvement plan 
-                    <span class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</span>
+                    Analyse data, synthesise findings and draft development plan
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
                 </li>
                 <li>
-                    Monitor implementation, collect feedback and refine approach 
-                    <span class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</span>
+                    Support implementation of recommendations and monitor progress
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
+                </li>
+                <li>
+                    Maintain feedback loop for adaptive project management
+                    <button class="status-btn notstarted" onclick="toggleStatus(this)">Not Started</button>
                 </li>
             </ul>
-            <p>Click a status button to update action progress.</p>
+            <p style="font-size:0.98em; color: #888;">Click any status button to update action progress.</p>
         </div>
-        
     </div>
 </body>
 </html>
